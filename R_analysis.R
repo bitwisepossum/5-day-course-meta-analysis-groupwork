@@ -1,0 +1,18 @@
+## Loading libraries
+library(tidyverse)
+library(meta)
+library(metafor)
+library(dmetar)
+library(openxlsx)
+
+# Read data & calculate SE
+data <- read.xlsx("data_extract.xlsx") |> 
+  mutate(se = (upper-lower)/(2*qnorm(0.975)))
+
+# Data sanity check
+stopifnot(
+  nrow(data) >= 2,
+  all(data$outcome %in% c("pct", "kg")),
+  all(is.finite(data$md)),
+  all(is.finite(data$se) & data$se > 0)
+)
