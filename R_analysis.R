@@ -14,13 +14,20 @@ stopifnot(
   nrow(data) >= 2,
   all(data$outcome %in% c("pct", "kg")),
   all(is.finite(data$md)),
-  all(is.finite(data$se) & data$se > 0)
-)
+  all(is.finite(data$se) & data$se > 0))
 
+# Analysis
 m.gen <- meta::metagen(
   md,
   se,
   studlab = author,
   data = data,
-  sm = "MD"
-)
+  sm = "MD")
+
+# Plots
+meta::forest(m.gen,
+             leftlabs = c("Authors", "Dose (mg/week", "Duration (weeks)"),
+             leftcols = c("studlab", "dose_mg_week", "weeks"),
+             rightlabs = c("MD", "95% CI", "weight"),
+             rightcols = c("effect", "ci", "w.random"),
+             print.I2 = TRUE, print.tau2 = TRUE, print.pval.q=TRUE)
