@@ -16,3 +16,11 @@ stopifnot(
   all(is.finite(data$md)),
   all(is.finite(data$se) & data$se > 0)
 )
+
+m.gen <- meta::metagen(
+  md,
+  se,
+  studlab = author,
+  data = data,
+  sm = "MD"
+)
