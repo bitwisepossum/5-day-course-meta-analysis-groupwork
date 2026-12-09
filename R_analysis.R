@@ -65,11 +65,4 @@ meta::funnel(
 )
 
 # Regtest, with forced k.min
-rma <- escalc(measure = "SMD", 
-              n1i = Tn, x1i = Tn, m1i = Tm, sd1i = Ts,
-              n2i = Cn, x2i = Cn, m2i = Tm, sd2i = Cs,
-              data = data)
-res <- rma(yi, vi, data=rma)
-regtest(res)
-
 metabias(mcont, method.bias = "linreg", k.min=5)
