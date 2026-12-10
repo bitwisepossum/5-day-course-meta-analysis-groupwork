@@ -106,7 +106,7 @@ metabias(mcont, method.bias = "linreg", k.min=5)
 forest(mcont.sub)
 funnel(mcont.sub)
 
-## Forest and funnel plots with enhanced visuals
+## Forest plot with subgroups and better visuals
 forest(mcont.sub,
        leftcols = c("studlab", "n.e", "n.c"),
        leftlabs = c("Study", "Semaglutide", "Placebo"),
@@ -127,17 +127,3 @@ forest(mcont.sub,
        fontsize = 10,
        plotwidth = "8cm",
        xlim = "symmetric")
-
-# Contour-enhanced funnel plot
-meta::funnel(
-  mcont.sub,
-  xlab = "Mean difference (percentage)",
-  ylab = "Standard error",
-  pch = 21,
-  col = "steelblue4",
-  bg = "steelblue3",
-  col.random = "gray40",
-  cex = 1.4,
-  common = FALSE,
-  random = TRUE
-)
